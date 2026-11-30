@@ -129,7 +129,7 @@ const ProductCard = ({ product }) => {
           {product.category?.name || 'Category'}
         </p>
         
-        <Link to={`/product/${product._id}`} className="block flex-grow">
+        <Link to={`/product/${product._id}`} className="block grow">
           <h3 className={`text-[11px] md:text-[13px] inter-bold line-clamp-1 transition-colors mb-1.5 md:mb-2 ${isOutOfStock ? 'text-gray-400' : 'text-gray-900 hover:text-red-600'}`}>
             {product.name}
           </h3>
@@ -155,7 +155,7 @@ const ProductCard = ({ product }) => {
           className={`w-full py-2 md:py-2.5 px-3 rounded-sm border text-[10px] md:text-[11px] inter-bold uppercase tracking-widest flex items-center justify-center gap-1.5 md:gap-2 transition-all duration-300 ${
             isOutOfStock
               ? 'border-gray-200 bg-gray-100 text-gray-400 cursor-not-allowed'
-              : 'border-red-600 text-red-600 bg-white md:group-hover:bg-red-600 md:group-hover:text-white hover:!bg-red-700 hover:!border-red-700 hover:!text-white active:bg-red-600 active:text-white cursor-pointer shadow-xs'
+              : 'border-red-600 text-red-600 bg-white md:group-hover:bg-red-600 md:group-hover:text-white hover:bg-red-700! hover:border-red-700! hover:text-white! active:bg-red-600 active:text-white cursor-pointer shadow-xs'
           }`}
         >
           <svg className="w-3.5 h-3.5 md:w-4 md:h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
