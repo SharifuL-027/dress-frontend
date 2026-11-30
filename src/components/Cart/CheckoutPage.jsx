@@ -1,12 +1,14 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, useNavigate } from "react-router";
 import { useCart } from "../../context/CartContext";
 import toast from "react-hot-toast";
 import api from "../../api/axios";
+import { trackBeginCheckout, trackPurchase } from "../../utils/gtmEvents";
 
 const CheckoutPage = () => {
   const { cart, clearCart } = useCart();
   const navigate = useNavigate();
+  const hasTrackedCheckout = useRef(false);
 
   // ================= DYNAMIC DELIVERY OPTIONS =================
   const [deliveryOptions, setDeliveryOptions] = useState([]);
@@ -53,6 +55,18 @@ const CheckoutPage = () => {
   const subtotal = cart.reduce((acc, item) => acc + ((item.discountPrice || item.regularPrice || item.price) * item.qty), 0);
   const shippingCost = selectedDelivery ? selectedDelivery.cost : 0;
   const total = Math.max(0, subtotal + shippingCost - discount); 
+
+  // GTM / Server-Side InitiateCheckout (begin_checkout) Event Push
+  useEffect(() => {
+    if (cart.length > 0 && !hasTrackedCheckout.current) {
+      const normalizedItems = cart.map((item) => ({
+        ...item,
+        price: item.discountPrice || item.regularPrice || item.price || 0,
+      }));
+      trackBeginCheckout(normalizedItems, subtotal);
+      hasTrackedCheckout.current = true;
+    }
+  }, [cart, subtotal]);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -116,16 +130,19 @@ const CheckoutPage = () => {
     setIsProcessing(true);
 
     try {
+      const mappedItems = cart.map(item => ({
+        product: item.product || item._id,
+        sku: item.sku || "",
+        name: item.name,
+        image: item.images?.[0]?.url || item.image || 'https://placehold.co/100x100/eeeeee/333333?text=No+Image',
+        price: item.discountPrice || item.regularPrice || item.price,
+        qty: item.qty,
+        size: item.size,
+        color: item.color
+      }));
+
       const orderData = {
-        orderItems: cart.map(item => ({
-          product: item.product || item._id,
-          name: item.name,
-          image: item.images?.[0]?.url || item.image || 'https://placehold.co/100x100/eeeeee/333333?text=No+Image',
-          price: item.discountPrice || item.regularPrice || item.price,
-          qty: item.qty,
-          size: item.size,
-          color: item.color
-        })),
+        orderItems: mappedItems,
         shippingAddress: {
           fullName: formData.name,
           phone: formData.phone,
@@ -141,6 +158,19 @@ const CheckoutPage = () => {
       };
 
       const { data } = await api.post('/orders', orderData);
+
+      // GTM / Server-Side Purchase (purchase) Event Push with Deduplication ID & User Data
+      trackPurchase({
+        orderId: data._id,
+        totalAmount: total,
+        shipping: shippingCost,
+        items: mappedItems,
+        customer: {
+          name: formData.name,
+          phone: formData.phone,
+          city: selectedDelivery?.area || "Dhaka",
+        },
+      });
 
       const existingGuestOrders = JSON.parse(localStorage.getItem('guestOrders')) || [];
       localStorage.setItem('guestOrders', JSON.stringify([data._id, ...existingGuestOrders]));

@@ -7,6 +7,7 @@ import { useCart } from "../../context/CartContext";
 import { useSiteSettings } from "../../hooks/useSiteSettings";
 import ProductCard from "./ProductCard";
 import SEO from "../Seo/SEO";
+import { trackViewItem, trackAddToCart } from "../../utils/gtmEvents";
 
 const ProductDetails = () => {
   const { id } = useParams();
@@ -42,6 +43,9 @@ const ProductDetails = () => {
         setProduct(data);
         setActiveImageIndex(0);
         setQty(1);
+
+        // GTM / Server-Side ViewContent (view_item) Event Push
+        trackViewItem(data);
         
         if (data.colors?.length > 0) setSelectedColor(data.colors[0]);
         if (data.sizes?.length > 0) setSelectedSize(data.sizes[0]);
@@ -132,6 +136,10 @@ const ProductDetails = () => {
     };
 
     addToCart(cartItem);
+    
+    // GTM / Server-Side AddToCart (add_to_cart) Event Push
+    trackAddToCart(cartItem);
+
     if (type === 'buy') navigate('/checkout');
   };
 

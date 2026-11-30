@@ -23,6 +23,7 @@ const AdminSiteSettings = () => {
     instagramUrl: "",
     tiktokUrl: "",
     youtubeUrl: "",
+    gtmId: "", // Dynamic Google Tag Manager ID
   });
 
   useEffect(() => {
@@ -76,7 +77,10 @@ const AdminSiteSettings = () => {
     e.preventDefault();
     setSaving(true);
     try {
-      await api.put("/settings", formData);
+      await api.put("/settings", {
+        ...formData,
+        gtmId: formData.gtmId?.trim() || "",
+      });
       toast.success("Website settings updated successfully! 🎉");
     } catch (error) {
       toast.error(error.response?.data?.message || "Failed to save settings!");
@@ -104,10 +108,10 @@ const AdminSiteSettings = () => {
     <div className="w-full max-w-5xl mx-auto bg-white border border-gray-200 p-6 md:p-8 shadow-sm rounded-sm mb-10">
       <div className="mb-8 border-b border-gray-200 pb-4">
         <h2 className="text-xl md:text-2xl inter-bold text-gray-900 uppercase tracking-widest">
-          Site Settings (Navbar, Contact & Footer)
+          Site Settings (Navbar, Contact, Footer & Tracking)
         </h2>
         <p className="text-xs md:text-sm inter-medium text-gray-500 mt-1">
-          Manage your brand logo, top announcement bar, contact page details, and footer info from one place.
+          Manage your brand logo, top announcement bar, contact page details, footer info, and Google Tag Manager ID from one place.
         </p>
       </div>
 
@@ -318,6 +322,39 @@ const AdminSiteSettings = () => {
                 className={inputClass}
               />
             </div>
+          </div>
+        </div>
+
+        {/* --- 4. Google Tag Manager & Server-Side Tracking --- */}
+        <div>
+          <div className="flex items-center justify-between border-b border-gray-200 pb-2 mb-4">
+            <h3 className="text-sm md:text-[15px] inter-bold text-gray-900 uppercase tracking-widest">
+              4. Tracking & Analytics (GTM & Server-Side CAPI)
+            </h3>
+            <span
+              className={`text-[10px] inter-bold uppercase tracking-widest px-2.5 py-1 rounded-sm ${
+                formData.gtmId?.trim()
+                  ? "bg-green-50 text-green-700 border border-green-200"
+                  : "bg-gray-100 text-gray-500 border border-gray-200"
+              }`}
+            >
+              {formData.gtmId?.trim() ? "● GTM Active" : "○ Not Configured"}
+            </span>
+          </div>
+
+          <div className="bg-gray-50 border border-gray-200 p-5 rounded-sm">
+            <label className={labelClass}>Google Tag Manager Container ID (GTM ID)</label>
+            <input
+              type="text"
+              name="gtmId"
+              value={formData.gtmId || ""}
+              onChange={handleChange}
+              placeholder="e.g. GTM-XXXXXXX"
+              className={inputClass}
+            />
+            <p className="text-[11px] inter-medium text-gray-500 mt-2.5 leading-relaxed">
+              Enter your GTM Container ID here. Once saved, GTM will automatically inject into the storefront and push e-commerce events (<code className="bg-white px-1.5 py-0.5 border border-gray-200 text-gray-800">virtual_pageview</code>, <code className="bg-white px-1.5 py-0.5 border border-gray-200 text-gray-800">view_item</code>, <code className="bg-white px-1.5 py-0.5 border border-gray-200 text-gray-800">add_to_cart</code>, <code className="bg-white px-1.5 py-0.5 border border-gray-200 text-gray-800">begin_checkout</code>, <code className="bg-white px-1.5 py-0.5 border border-gray-200 text-gray-800">purchase</code>) with unique <code className="bg-white px-1.5 py-0.5 border border-gray-200 text-gray-800">event_id</code> for Meta CAPI / Server-Side deduplication.
+            </p>
           </div>
         </div>
 
