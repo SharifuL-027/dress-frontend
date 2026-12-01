@@ -194,7 +194,7 @@ const Navbar = () => {
   };
 
   return (
-    <nav className={`sticky top-0 left-0 w-full z-[100] bg-white transition-shadow duration-300 ${isScrolled ? "shadow-md" : ""}`}>
+    <nav className={`sticky top-0 left-0 w-full z-100 bg-white transition-shadow duration-300 ${isScrolled ? "shadow-md" : ""}`}>
       
       {/* ================= TIER 1: Top Bar ================= */}
       <div className="bg-[#cf141b] text-white text-[11px] uppercase tracking-wider py-1.5 hidden md:block">
@@ -219,7 +219,7 @@ const Navbar = () => {
 
         <div className="shrink-0 flex-1 lg:flex-none flex justify-center lg:justify-start">
           <a href="/">
-            <img src={settings.logoUrl} alt="DressTown Logo" className="h-12 md:h-20 w-auto object-contain" />
+            <img src={settings.logoUrl} alt="DressTown Logo" className="h-12 md:h-23 w-auto object-contain" />
           </a>
         </div>
 
