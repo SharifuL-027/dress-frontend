@@ -7,7 +7,6 @@ const Footer = () => {
 
   const supportLinks = [
     { name: "Home", path: "/" },
-    { name: "About Us", path: "/about" },
     { name: "Shop Page", path: "/shop" },
     { name: "Order Tracking", path: "/my-orders" },
     { name: "Contact Us", path: "/contact" },
@@ -16,9 +15,7 @@ const Footer = () => {
   const serviceLinks = [
     { name: "Men Collection", path: "/shop?gender=Men" },
     { name: "Women Collection", path: "/shop?gender=Women" },
-    { name: "Accessories", path: "/shop" },
     { name: "Flash Sale", path: "/shop" },
-    { name: "Size Guide", path: "/contact" },
   ];
 
   return (
@@ -94,7 +91,7 @@ const Footer = () => {
       {/* MAIN FOOTER CONTENT (UPGRADED & PREMIUM) */}
       {/* ============================================== */}
       <div className="bg-[#0a0a0a] pt-32 md:pt-28 -mt-12 md:-mt-16 relative z-10 border-t border-white/10">
-        <div className="max-w-[1500px] mx-auto px-4 md:px-8 pb-16">
+        <div className="max-w-375 mx-auto px-4 md:px-8 pb-16">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12">
             
             {/* Column 1: Brand Logo, Bio & Larger Social Icons (5 cols) */}
