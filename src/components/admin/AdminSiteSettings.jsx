@@ -52,8 +52,8 @@ const AdminSiteSettings = () => {
 
     setUploadingLogo(true);
     try {
-      const cloudName = "wtbwxhmc";
-      const uploadPreset = "dresstown";
+      const cloudName = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
+      const uploadPreset = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET;
 
       const imgData = new FormData();
       imgData.append("file", file);

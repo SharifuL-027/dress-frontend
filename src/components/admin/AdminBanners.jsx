@@ -71,8 +71,8 @@ const AdminBanners = () => {
 
     try {
       // 1. Cloudinary তে ইমেজ আপলোড
-      const cloudName = "wtbwxhmc"; 
-      const uploadPreset = "dresstown"; 
+   const cloudName = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
+const uploadPreset = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET;
 
       const imageFormData = new FormData();
       imageFormData.append("file", image);

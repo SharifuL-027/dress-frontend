@@ -97,8 +97,8 @@ const AdminCategories = () => {
     try {
       let finalImageUrl = existingImageUrl;
       if (imageFile) {
-        const cloudName = "wtbwxhmc"; 
-        const uploadPreset = "dresstown"; 
+        const cloudName = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
+const uploadPreset = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET; 
         const imageFormData = new FormData();
         imageFormData.append("file", imageFile);
         imageFormData.append("upload_preset", uploadPreset);

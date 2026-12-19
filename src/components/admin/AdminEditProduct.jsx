@@ -248,8 +248,8 @@ const AdminEditProduct = () => {
     setLoading(true);
 
     try {
-      const cloudName = "wtbwxhmc";
-      const uploadPreset = "dresstown";
+      const cloudName = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
+const uploadPreset = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET;
 
       // Upload only newly selected images
       let newlyUploadedImages = [];
