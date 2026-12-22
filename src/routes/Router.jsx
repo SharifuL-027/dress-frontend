@@ -26,6 +26,8 @@ import AdminSettings from "../components/admin/AdminSettings";
 import ContactPage from "../components/contact/ContactPage";
 import OrderDetailsPage from "../components/Cart/OrdersDetailsPage";
 import AdminSiteSettings from "../components/admin/AdminSiteSettings";
+import PrivacyPolicy from "../pages/PrivacyPolicy";
+import TermsAndConditions from "../pages/TermsAndConditions";
 
 
 const withSEO = (element, seoProps) => (
