@@ -93,9 +93,7 @@ const Login = () => {
 
         {/* Footer Links */}
         <div className="flex justify-between items-center mt-12 text-[13px] font-semibold text-gray-400">
-          <Link to="/forgot-password" className="hover:text-red-500 transition-colors">
-            Forgot Password
-          </Link>
+          
           <Link to="/register" className="hover:text-red-500 transition-colors">
             Register
           </Link>
