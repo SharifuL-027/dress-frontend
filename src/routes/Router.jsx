@@ -128,6 +128,20 @@ const router = createBrowserRouter([
           description: "Get in touch with DressTown customer support for inquiries, orders, and assistance.",
         }),
       },
+      {
+        path: "/privacy",
+        element: withSEO(<PrivacyPolicy />, {
+          title: "Privacy Policy",
+          description: "Read DressTown's privacy policy to learn how we collect, use, and protect your personal information.",
+        }),
+      },
+      {
+        path: "/terms",
+        element: withSEO(<TermsAndConditions />, {
+          title: "Terms & Conditions",
+          description: "Review the terms and conditions for shopping, ordering, delivery, and returns on DressTown.",
+        }),
+      },
     ],
   },
   

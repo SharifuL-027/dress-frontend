@@ -26,11 +26,11 @@ const CartDrawer = () => {
       {/* 
         FIXED ISSUE: 
         আগে এখানে pl-10 ছিল, যা ছোট মোবাইলে ডানদিকের কন্টেন্ট বাইরে ঠেলে দিত। 
-        এখন sm:pl-10 করে দেওয়া হয়েছে যাতে মোবাইলে কোনো এক্সট্রা মার্জিন না থাকে।
+        এখন sm:pl-10 করে দেওয়া হয়েছে যাতে মোবাইলে কোনো এক্সট্রা মার্জিন না থাকে।
       */}
       <div className="absolute inset-y-0 right-0 flex max-w-full sm:pl-10">
         <div 
-          // FIXED ISSUE: w-screen এবং sm:w-[400px] ব্যবহার করে সাইজ রেসপন্সিভ করা হয়েছে
+          // FIXED ISSUE: w-screen এবং sm:w-[400px] ব্যবহার করে সাইজ রেসপন্সিভ করা হয়েছে
           className={`w-screen sm:w-[400px] bg-white shadow-2xl flex flex-col transform transition-transform duration-500 ease-[cubic-bezier(0.25,0.8,0.25,1)] ${
             isCartOpen ? "translate-x-0" : "translate-x-full"
           }`}
@@ -138,18 +138,11 @@ const CartDrawer = () => {
               </div>
               <p className="text-[9px] md:text-[10px] text-gray-400 uppercase tracking-widest text-center inter-medium">Shipping & taxes calculated at checkout</p>
               
-              <div className="grid grid-cols-2 gap-3 md:gap-4 pt-1">
-                <Link 
-                  to="/cart" 
-                  onClick={closeCart}
-                  className="w-full bg-white border border-gray-900 text-gray-900 text-center py-3 md:py-3.5 text-[10px] md:text-[11px] inter-bold uppercase tracking-widest hover:bg-gray-900 hover:text-white transition-colors"
-                >
-                  View Cart
-                </Link>
+              <div className="pt-1">
                 <Link 
                   to="/checkout" 
                   onClick={closeCart}
-                  className="w-full bg-red-600 text-white text-center py-3 md:py-3.5 text-[10px] md:text-[11px] inter-bold uppercase tracking-widest hover:bg-red-700 transition-colors shadow-md"
+                  className="block w-full bg-red-600 text-white text-center py-3 md:py-3.5 text-[10px] md:text-[11px] inter-bold uppercase tracking-widest hover:bg-red-700 transition-colors shadow-md"
                 >
                   Checkout
                 </Link>
