@@ -10,7 +10,7 @@ const CartDrawer = () => {
 
   return (
     <div 
-      className={`fixed inset-0 z-[999] overflow-hidden inter-regular transition-all duration-300 ${
+      className={`fixed inset-0 z-999 overflow-hidden inter-regular transition-all duration-300 ${
         isCartOpen ? "visible pointer-events-auto" : "invisible pointer-events-none"
       }`}
     >
@@ -31,7 +31,7 @@ const CartDrawer = () => {
       <div className="absolute inset-y-0 right-0 flex max-w-full sm:pl-10">
         <div 
           // FIXED ISSUE: w-screen এবং sm:w-[400px] ব্যবহার করে সাইজ রেসপন্সিভ করা হয়েছে
-          className={`w-screen sm:w-[400px] bg-white shadow-2xl flex flex-col transform transition-transform duration-500 ease-[cubic-bezier(0.25,0.8,0.25,1)] ${
+          className={`w-screen sm:w-100 bg-white shadow-2xl flex flex-col transform transition-transform duration-500 ease-[cubic-bezier(0.25,0.8,0.25,1)] ${
             isCartOpen ? "translate-x-0" : "translate-x-full"
           }`}
         >
