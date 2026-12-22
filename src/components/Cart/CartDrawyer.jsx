@@ -56,12 +56,13 @@ const CartDrawer = () => {
                 <span className="text-5xl md:text-6xl mb-4 block animate-bounce">🛒</span>
                 <p className="text-[12px] md:text-[13px] inter-bold uppercase tracking-widest text-gray-800">Your cart is empty</p>
                 <p className="text-[11px] md:text-xs text-gray-400 mt-2 tracking-wide inter-medium">Explore our collection and add your favorite items.</p>
-                <button 
-                  onClick={closeCart}
-                  className="mt-8 inline-block bg-gray-900 text-white px-8 py-3.5 text-[11px] inter-bold uppercase tracking-widest hover:bg-red-600 transition-colors shadow-md cursor-pointer"
-                >
-                  Start Shopping
-                </button>
+                <Link
+                    to="/shop"
+                    onClick={closeCart}
+                     className="mt-8 inline-block bg-gray-900 text-white px-8 py-3.5 text-[11px] inter-bold uppercase tracking-widest hover:bg-red-600 transition-colors shadow-md cursor-pointer"
+              >
+                Start Shopping
+              </Link>
               </div>
             ) : (
               cart.map((item, index) => {
